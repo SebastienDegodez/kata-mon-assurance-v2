@@ -9,13 +9,18 @@ public sealed record MontantEuros
         Valeur = valeur;
     }
 
-    public MontantEuros Appliquer(ReductionVerte reduction)
+    public MontantEuros Reduire(decimal pourcentage)
     {
-        return new MontantEuros(Valeur * (1 - reduction.Pourcentage()));
+        return new MontantEuros(Valeur * (1 - pourcentage));
     }
 
-    public MontantEuros Appliquer(MajorationConducteurNovice majoration)
+    public MontantEuros Majorer(decimal pourcentage)
     {
-        return new MontantEuros(Valeur * (1 + majoration.Pourcentage()));
+        return new MontantEuros(Valeur * (1 + pourcentage));
+    }
+
+    public decimal ObtenirValeur()
+    {
+        return Valeur;
     }
 }

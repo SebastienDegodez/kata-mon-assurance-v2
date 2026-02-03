@@ -9,8 +9,8 @@ public sealed record Motorisation
         Valeur = valeur;
     }
 
-    public bool EstVerte()
+    public bool EstElectrique()
     {
-        return Valeur == "Électrique" || Valeur == "Hybride";
+        return Valeur == "Électrique";
     }
 }

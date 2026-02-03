@@ -2,6 +2,7 @@ namespace MonAssurance.Api.Endpoints;
 
 using Microsoft.AspNetCore.Mvc;
 using MonAssurance.Application.Tarification;
+using MonAssurance.Domain.Eligibilite;
 using MonAssurance.Domain.Tarification;
 
 public static class TarificationEndpoints
@@ -20,11 +21,12 @@ public static class TarificationEndpoints
 
         PrixDeBase prixDeBase = new(demande.PrixDeBase);
         VehiculeTarifiable vehicule = new(new Motorisation(demande.Motorisation));
-        Souscription souscription = new(demande.AnneesPermis);
+        AnneesDansPermis annees = new(demande.AnneesPermis);
+        Souscription souscription = new(annees);
 
         MontantEuros montant = service.CalculerPrix(prixDeBase, vehicule, souscription);
 
-        return Results.Ok(montant);
+        return Results.Ok(new { montantFinal = montant.ObtenirValeur() });
     }
 }
 

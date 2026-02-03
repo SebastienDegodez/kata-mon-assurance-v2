@@ -2,20 +2,20 @@ namespace MonAssurance.Domain.Tarification;
 
 public sealed record MajorationConducteurNovice
 {
-    private decimal Valeur { get; init; }
+    private Pourcentage Valeur { get; init; }
 
-    private MajorationConducteurNovice(decimal valeur)
+    private MajorationConducteurNovice(Pourcentage valeur)
     {
         Valeur = valeur;
     }
 
     public static MajorationConducteurNovice Creer()
     {
-        return new MajorationConducteurNovice(0.30m);
+        return new MajorationConducteurNovice(Pourcentage.Creer(0.50m));
     }
 
-    public decimal Pourcentage()
+    public MontantEuros Appliquer(MontantEuros montant)
     {
-        return Valeur;
+        return Valeur.AppliquerMajoration(montant);
     }
 }

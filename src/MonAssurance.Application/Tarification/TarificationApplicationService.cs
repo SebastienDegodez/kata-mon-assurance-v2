@@ -9,23 +9,14 @@ public sealed class TarificationApplicationService
         VehiculeTarifiable vehicule,
         Souscription souscription)
     {
-        MontantEuros montant = prixDeBase.VersMonant();
+        MontantEuros montant = prixDeBase.VersMontant();
 
-        if (vehicule.Motorisation.EstVerte())
-        {
-            ReductionVerte reduction = vehicule.Motorisation switch
-            {
-                { } m when m.EstVerte() => ReductionVerte.Electrique(),
-                _ => ReductionVerte.Hybride()
-            };
-
-            montant = montant.Appliquer(reduction);
-        }
+        montant = vehicule.AppliquerReductionEcologique(montant);
 
         if (souscription.EstNovice())
         {
             MajorationConducteurNovice majoration = MajorationConducteurNovice.Creer();
-            montant = montant.Appliquer(majoration);
+            montant = majoration.Appliquer(montant);
         }
 
         return montant;

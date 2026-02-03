@@ -13,4 +13,9 @@ public sealed record AnneesDansPermis
     {
         return Valeur >= minimum;
     }
+
+    public bool EstMoinsQue(int maximum)
+    {
+        return Valeur < maximum;
+    }
 }

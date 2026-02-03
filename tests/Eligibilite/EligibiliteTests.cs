@@ -33,7 +33,7 @@ public sealed class EligibiliteTests
     public void RefuseMotoPuissantePourJeunePermis()
     {
         var conducteur = new Conducteur(new Age(25), new AnneesDansPermis(2));
-        var vehicule = new Vehicule(new TypeVehicule("Moto"), new Puissance(250));
+        var vehicule = new Vehicule(new TypeVehicule("Moto"), new Puissance(120));
         var service = new EligibiliteApplicationService();
 
         var resultat = service.VerifierEligibilite(conducteur, vehicule);
@@ -45,7 +45,7 @@ public sealed class EligibiliteTests
     public void AccepteMotoPuissanteAvec5AnsPermis()
     {
         var conducteur = new Conducteur(new Age(25), new AnneesDansPermis(5));
-        var vehicule = new Vehicule(new TypeVehicule("Moto"), new Puissance(250));
+        var vehicule = new Vehicule(new TypeVehicule("Moto"), new Puissance(120));
         var service = new EligibiliteApplicationService();
 
         var resultat = service.VerifierEligibilite(conducteur, vehicule);

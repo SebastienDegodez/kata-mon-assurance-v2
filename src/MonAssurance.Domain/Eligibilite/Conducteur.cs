@@ -22,6 +22,6 @@ public sealed record Conducteur(
 
     private bool ExperienceInsuffisantePour(Vehicule vehicule)
     {
-        return vehicule.Puissance.EstSuperieurA(200) && !AnneesDePermis.EstAuMoins(5);
+        return vehicule.Puissance.EstSuperieurA(100) && !AnneesDePermis.EstAuMoins(5);
     }
 };

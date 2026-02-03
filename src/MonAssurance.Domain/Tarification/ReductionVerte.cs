@@ -2,25 +2,20 @@ namespace MonAssurance.Domain.Tarification;
 
 public sealed record ReductionVerte
 {
-    private decimal Valeur { get; init; }
+    private Pourcentage Valeur { get; init; }
 
-    private ReductionVerte(decimal valeur)
+    private ReductionVerte(Pourcentage valeur)
     {
         Valeur = valeur;
     }
 
     public static ReductionVerte Electrique()
     {
-        return new ReductionVerte(0.20m);
+        return new ReductionVerte(Pourcentage.Creer(0.20m));
     }
 
-    public static ReductionVerte Hybride()
+    public MontantEuros Appliquer(MontantEuros montant)
     {
-        return new ReductionVerte(0.10m);
-    }
-
-    public decimal Pourcentage()
-    {
-        return Valeur;
+        return Valeur.AppliquerReduction(montant);
     }
 }

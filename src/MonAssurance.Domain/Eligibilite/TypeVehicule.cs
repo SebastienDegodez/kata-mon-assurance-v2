@@ -16,16 +16,6 @@ public sealed record TypeVehicule
             return new Age(18);
         }
 
-        if (Valeur == "Moto")
-        {
-            return new Age(20);
-        }
-
-        if (Valeur == "Scooter")
-        {
-            return new Age(14);
-        }
-
         return new Age(16);
     }
 }

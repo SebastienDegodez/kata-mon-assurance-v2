@@ -1,11 +1,13 @@
 namespace MonAssurance.Domain.Tarification;
 
+using MonAssurance.Domain.Eligibilite;
+
 public sealed record Souscription(
-    int AnneesDePermis
+    AnneesDansPermis AnneesDansPermis
 )
 {
     public bool EstNovice()
     {
-        return AnneesDePermis < 3;
+        return AnneesDansPermis.EstMoinsQue(3);
     }
 }

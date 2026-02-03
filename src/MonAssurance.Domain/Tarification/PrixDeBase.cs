@@ -9,7 +9,7 @@ public sealed record PrixDeBase
         Valeur = valeur;
     }
 
-    public MontantEuros VersMonant()
+    public MontantEuros VersMontant()
     {
         return new MontantEuros(Valeur);
     }
